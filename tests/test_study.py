@@ -64,12 +64,14 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("bend", set(d[d["view"] == "overhead"].label))
 
     def test_features_and_models(self):
+        expected = {"geometry": 50, "global_flow": 126, "regional_flow": 162, "rotation_invariant": 198}
+        self.assertEqual(set(MODELS), set(expected))
         previous = set()
         for name, groups in MODELS.items():
             cols = [c for c in self.x if c not in KEYS and family(c) in groups]
             self.assertTrue(previous < set(cols))
             previous = set(cols)
-            self.assertEqual(len(cols), dict(A=50, B=126, C=162, D=198)[name])
+            self.assertEqual(len(cols), expected[name])
             model = Predictor(Path("models") / name)
             self.assertEqual(model.meta["features"], cols)
             self.assertAlmostEqual(sum(model.predict(self.x.iloc[15]).values()), 1, places=5)
@@ -83,7 +85,7 @@ class PipelineTests(unittest.TestCase):
         k = "fall-11"
         cache = json.loads(Path("data/detections/" + k + ".json").read_text())
         checked = 0
-        cols = json.loads(Path("models/D/meta.json").read_text())["features"]
+        cols = json.loads(Path("models/rotation_invariant/meta.json").read_text())["features"]
         g = self.x[self.x.video == k].set_index("frame")
         for i, _, _, _, _, updates in frames("data/videos/" + k + ".avi", None, 3, cache, True):
             if i in g.index:
@@ -119,6 +121,7 @@ class ResultsTests(unittest.TestCase):
         build(self.out)
         page = (self.out / "dashboard.html").read_text()
         self.assertNotIn("REPORT_DATA", page)
+        self.assertEqual(json.loads(page.split("const D=", 1)[1].split(";\n", 1)[0])["models"], list(MODELS))
         self.assertTrue(all(video in page for video in self.seg.video.unique()))
 
     def test_shap_matches_predictions(self):

@@ -31,11 +31,10 @@ def build(folder):
     local = pd.read_csv(folder / "local.csv", usecols=["sample", "model", "pair", "effects"])
     loc = local[local.pair == "fall"].set_index(["model", "sample"]).effects
     clips = {}
+    d["models"] = scores.model.unique().tolist()
     for r in scores.itertuples():
         v = clips.setdefault(r.video, dict(view=r.view, points={}))
-        if r.model == "A":
-            v["points"][r.sample] = [round(r.time, 3), r.label, r.track, [], []]
-        pt = v["points"][r.sample]
+        pt = v["points"].setdefault(r.sample, [round(r.time, 3), r.label, r.track, [], []])
         pt[3].append(round(r.score, 4))
         pt[4].append(json.loads(loc[r.model, r.sample])[:5])
     for value in clips.values():

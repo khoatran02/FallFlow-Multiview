@@ -5,7 +5,7 @@ FallFlow phát hiện ngã trong video RGB bằng YOLO11n, ByteTrack, optical fl
 | Thư mục | Nội dung |
 |---|---|
 | `fallflow/` | CLI, phát hiện người, theo dõi, đặc trưng, phân loại và cảnh báo |
-| `models/` | Bốn bộ XGBoost A–D đã huấn luyện |
+| `models/` | Bốn mô hình XGBoost đã huấn luyện |
 | `data/` | Hai video mẫu trong `videos/`, hộp YOLO trong `detections/`, nhãn và ma trận đặc trưng trong `inputs/` |
 | `study/` | Chuẩn bị dữ liệu, đánh giá theo nhóm, TreeSHAP, kiểm tra ngưỡng và tạo dashboard |
 | `demos/` | Dựng video so sánh từ dự đoán ngoài mẫu |
@@ -31,10 +31,10 @@ python -m fallflow --help
 Bản phân phối đầy đủ có sẵn trọng số YOLO11n ở thư mục bên cạnh repo. Nếu chỉ có repo, thay đường dẫn sau bằng đường dẫn đến [yolo11n.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt).
 
 ```bash
-python -m fallflow infer data/videos/fall-11.avi --model models/B --weights "../03 - Models/yolo11n.pt" --urfd --out runs/front
+python -m fallflow infer data/videos/fall-11.avi --model models/global_flow --weights "../03 - Models/yolo11n.pt" --urfd --out runs/front
 ```
 
-Mở `runs/front/preview.mp4` và `runs/front/events.jsonl`. Có thể thay video bằng `0` cho webcam hoặc URL RTSP. Thêm `--show` khi có màn hình. CLI mặc định dùng D nếu bỏ `--model`. Chỉ dùng `--coffee-mask` cho Coffee_room 320×240. Xem `python -m fallflow --help` để dùng manifest riêng.
+Mở `runs/front/preview.mp4` và `runs/front/events.jsonl`. Có thể thay video bằng `0` cho webcam hoặc URL RTSP. Thêm `--show` khi có màn hình. CLI mặc định dùng `rotation_invariant` nếu bỏ `--model`. Chỉ dùng `--coffee-mask` cho Coffee_room 320×240. Xem `python -m fallflow --help` để dùng manifest riêng.
 
 ## Kiểm thử và tái lập
 
@@ -74,7 +74,7 @@ python -m demos.movie
 
 ## Phạm vi đánh giá
 
-Đây là PoC nghiên cứu, chưa thích hợp làm hệ thống báo động độc lập. Phát hiện hành động ngã và giai đoạn ngay sau ngã. Chưa đánh giá dự báo trước va chạm. Mô hình D bổ sung đặc trưng bất biến khi xoay các điểm trên ảnh. Toàn bộ hệ thống vẫn phụ thuộc góc đặt camera.
+Đây là PoC nghiên cứu, chưa thích hợp làm hệ thống báo động độc lập. Phát hiện hành động ngã và giai đoạn ngay sau ngã. Chưa đánh giá dự báo trước va chạm. Mô hình `rotation_invariant` bổ sung đặc trưng bất biến khi xoay các điểm trên ảnh. Toàn bộ hệ thống vẫn phụ thuộc góc đặt camera.
 
 ## Kết quả chính
 
@@ -82,18 +82,18 @@ python -m demos.movie
 
 | Mô hình | Số cột | Ngang · URFD | Xiên · Le2i | Trần · URFD |
 |---|---:|---:|---:|---:|
-| A · Geometry | 50 | **0,800** | 0,605 | 0,519 |
-| B · A + flow toàn thân | 126 | 0,688 | **0,769** | **0,643** |
-| C · B + flow 3 vùng | 162 | 0,667 | 0,698 | 0,519 |
-| D · C + đặc trưng bất biến | 198 | 0,688 | 0,732 | 0,593 |
+| `geometry` · Hình học | 50 | **0,800** | 0,605 | 0,519 |
+| `global_flow` · Thêm flow toàn thân | 126 | 0,688 | **0,769** | **0,643** |
+| `regional_flow` · Thêm flow 3 vùng | 162 | 0,667 | 0,698 | 0,519 |
+| `rotation_invariant` · Thêm đặc trưng bất biến | 198 | 0,688 | 0,732 | 0,593 |
 
-D so với C tăng lần lượt 0,021 / 0,034 / 0,074. Khoảng bootstrap ghép cặp 95% theo nhóm đều chứa 0. Lấy lại mẫu 4.000 lần trên các dự đoán cố định, không huấn luyện lại từng lần. Khoảng này chưa phản ánh hết biến động khi huấn luyện lại. Với 8 người Le2i và 12 sự kiện trên trần, không thể khẳng định D tốt hơn C trong quần thể.
+`rotation_invariant` so với `regional_flow` tăng lần lượt 0,021 / 0,034 / 0,074. Khoảng bootstrap ghép cặp 95% theo nhóm đều chứa 0. Lấy lại mẫu 4.000 lần trên các dự đoán cố định, không huấn luyện lại từng lần. Khoảng này chưa phản ánh hết biến động khi huấn luyện lại. Với 8 người Le2i và 12 sự kiện trên trần, không thể khẳng định `rotation_invariant` tốt hơn `regional_flow` trong quần thể.
 
-Trên Le2i, B và D cùng phát hiện 15/16 lần ngã với 8 và 10 báo sai. Le-H18 mất track trong toàn bộ đoạn ngã, được tính FN kể cả khi không có cửa sổ. B nhận nhầm 6/535 cửa sổ ngồi thành ngã, D nhầm 14/535. Cả hai nhầm 15/69 cửa sổ cúi thành ngã. Đây là số cửa sổ argmax, khác số sự kiện sau xác nhận.
+Trên Le2i, `global_flow` và `rotation_invariant` cùng phát hiện 15/16 lần ngã với 8 và 10 báo sai. Le-H18 mất track trong toàn bộ đoạn ngã, được tính FN kể cả khi không có cửa sổ. `global_flow` nhận nhầm 6/535 cửa sổ ngồi thành ngã, `rotation_invariant` nhầm 14/535. Cả hai nhầm 15/69 cửa sổ cúi thành ngã. Đây là số cửa sổ argmax, khác số sự kiện sau xác nhận.
 
-Trong thử nghiệm chuyển góc chỉ học từ URFD ngang, D đạt F1 0,375 trên Le2i và 0,519 trên trần. Huấn luyện kết hợp đạt 0,732 và 0,593. Dữ liệu, người, ánh sáng, phòng và góc quay thay đổi cùng nhau. Không thể quy toàn bộ chênh lệch cho góc nhìn.
+Trong thử nghiệm chuyển góc chỉ học từ URFD ngang, `rotation_invariant` đạt F1 0,375 trên Le2i và 0,519 trên trần. Huấn luyện kết hợp đạt 0,732 và 0,593. Dữ liệu, người, ánh sáng, phòng và góc quay thay đổi cùng nhau. Không thể quy toàn bộ chênh lệch cho góc nhìn.
 
-**Giới hạn góc trần** — Không có clip sinh hoạt âm độc lập. 76 cửa sổ normal trước ngã có track thuộc 4 clip. B, C và D nhận nhầm cả 76 thành ngã. 39 cửa sổ sit chủ yếu là tư thế ngồi ban đầu, không có nhãn cúi. Chỉ báo cáo các cặp có dữ liệu. Không suy ra báo sai mỗi giờ. Thời điểm ngã được ước lượng từ camera ngang, đối chiếu hình ảnh theo frame. Hai camera không đồng bộ chính xác. Dịch đầu nhãn sớm hoặc muộn 200 ms làm F1 trần của D lần lượt thành 0,741 và 0,519. Cần thêm video sinh hoạt từ trần, nhãn độc lập, người và camera mới.
+**Giới hạn góc trần** — Không có clip sinh hoạt âm độc lập. 76 cửa sổ normal trước ngã có track thuộc 4 clip. `global_flow`, `regional_flow` và `rotation_invariant` nhận nhầm cả 76 thành ngã. 39 cửa sổ sit chủ yếu là tư thế ngồi ban đầu, không có nhãn cúi. Chỉ báo cáo các cặp có dữ liệu. Không suy ra báo sai mỗi giờ. Thời điểm ngã được ước lượng từ camera ngang, đối chiếu hình ảnh theo frame. Hai camera không đồng bộ chính xác. Dịch đầu nhãn sớm hoặc muộn 200 ms làm F1 trần của `rotation_invariant` lần lượt thành 0,741 và 0,519. Cần thêm video sinh hoạt từ trần, nhãn độc lập, người và camera mới.
 
 ## Dữ liệu và chống rò rỉ
 
@@ -104,7 +104,7 @@ Trong thử nghiệm chuyển góc chỉ học từ URFD ngang, D đạt F1 0,37
 - 4 fold dùng cùng lịch chia định trước, mỗi fold giữ 7 clip ngang, 8 góc xiên và 3 góc trần. Mỗi lần huấn luyện 3 fold, chỉ dự đoán fold còn lại. Mô hình chính trộn các góc trong tập huấn luyện, phân tích riêng từng góc khi kiểm tra. Phép thử transfer giữ nguyên fold, chỉ dùng train góc ngang. Cùng 100 boosting rounds, seed 42, ngưỡng 0,50 cho mọi cấu hình. Trọng số nghịch căn bậc hai của tích số cửa sổ trong đoạn và số đoạn của lớp. Khác giao thức của PoC cũ.
 - Cảnh báo cần mẫu hiện tại đạt ngưỡng và ít nhất 2 trong 3 mẫu gần nhất đạt ngưỡng. Reset khi gián đoạn trên 450 ms. Mỗi lần báo ghép tối đa một sự kiện và phải bắt đầu trong khoảng nhãn. Báo sớm có thể tạo FP và FN. Trung vị độ trễ tính trên TP. Đo sự kiện theo từng video, không cộng hai góc URFD thành hai ca độc lập.
 
-## Model D và SHAP
+## Model `rotation_invariant` và SHAP
 
 Với các điểm khớp p → q, đặt x = p − mean(p), y = q − mean(q), v = (q − p)/Δt, u = v − mean(v) và R = RMS độ dài x. Với ít hơn 6 điểm hoặc các điểm trùng nhau, trả về NaN. Mã nguồn ở fallflow/invariant.py.
 
@@ -119,13 +119,13 @@ Với các điểm khớp p → q, đặt x = p − mean(p), y = q − mean(q), 
 | drift | Tốc độ tâm đám điểm chia R |
 | deform | RMS vận tốc sau khi trừ chuyển động chung, chia R |
 
-Lấy mean và max của 8 đại lượng ở 0,5 và 2 giây. Thêm mức thay đổi shape và mức lắng chuyển động settling ở từng cửa sổ, tổng 36 cột. Settling so sánh 200 ms cuối với đỉnh trước đó. Bất biến được kiểm tra trên cùng tập điểm khớp khi xoay, tịnh tiến và đổi tỷ lệ chung. Khi đổi phối cảnh, detector, chọn điểm và che khuất đều có thể thay đổi. A, B, C vẫn giữ nguyên trong D. So sánh này đánh giá cột đầu vào, không đo tốc độ phần cứng.
+Lấy mean và max của 8 đại lượng ở 0,5 và 2 giây. Thêm mức thay đổi shape và mức lắng chuyển động settling ở từng cửa sổ, tổng 36 cột. Settling so sánh 200 ms cuối với đỉnh trước đó. Bất biến được kiểm tra trên cùng tập điểm khớp khi xoay, tịnh tiến và đổi tỷ lệ chung. Khi đổi phối cảnh, detector, chọn điểm và che khuất đều có thể thay đổi. Mô hình cuối giữ lại toàn bộ đặc trưng của ba mô hình trước. So sánh này đánh giá cột đầu vào, không đo tốc độ phần cứng.
 
 TreeSHAP chính xác qua pred_contribs cho từng lớp trong fold chưa học. Tổng các cột cộng bias khôi phục raw margin. Với cặp hành động, lấy hiệu SHAP theo logit, trung bình trị tuyệt đối trong từng clip rồi cân bằng hai lớp. Chỉ xuất cặp có đủ nhãn. SHAP mô tả mức mô hình dựa vào tín hiệu, không chứng minh quan hệ nhân quả.
 
-- runs/study/shap.csv có xếp hạng và dấu trung bình. runs/study/local.csv lưu 6 cột nổi bật theo mẫu, bias và margin đầy đủ. runs/study/A đến D có oof_shap.npz, trục lần lượt là chỉ số sample, lớp và feature với bias ở cột cuối. Ghép với runs/study/scores.csv theo model và sample.
+- runs/study/shap.csv có xếp hạng và dấu trung bình. runs/study/local.csv lưu 6 cột nổi bật theo mẫu, bias và margin đầy đủ. Mỗi thư mục `runs/study/<tên_mô_hình>/` có `oof_shap.npz`, trục lần lượt là chỉ số sample, lớp và feature với bias ở cột cuối. Ghép với runs/study/scores.csv theo model và sample.
 - runs/study/events.csv, confusion.csv, metrics.csv, uncertainty.csv và transfer.csv cho phép kiểm toán từng báo động. runs/study/features.csv ánh xạ nhóm cột. Các cột excluded không được đưa vào XGBoost.
-- Trong Model D, energy_peak_2000 và iso_drift_max_2000 đứng đầu cặp ngã–ngồi ở cả ba góc. Với ngã–cúi, iso_deform_max_2000 đứng thứ 2 ở góc ngang và thứ 4 ở Le2i. Chỉ có 4 đoạn cúi Le2i, chưa đủ kết luận.
+- Trong Model `rotation_invariant`, energy_peak_2000 và iso_drift_max_2000 đứng đầu cặp ngã–ngồi ở cả ba góc. Với ngã–cúi, iso_deform_max_2000 đứng thứ 2 ở góc ngang và thứ 4 ở Le2i. Chỉ có 4 đoạn cúi Le2i, chưa đủ kết luận.
 
 ## Nguồn và quyền sử dụng
 

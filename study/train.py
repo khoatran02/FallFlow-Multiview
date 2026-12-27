@@ -9,11 +9,10 @@ import pandas as pd
 import xgboost as xgb
 from sklearn.metrics import f1_score
 
-from fallflow.box_features import SETS, family
+from fallflow.box_features import MODELS, family
 from fallflow.learning import META, evaluate_events
 
 KEYS = [x for x in META if x != "split"] + ["view", "fold"]
-MODELS = dict(zip("ABCD", SETS.values()))
 NAMES = ["bend", "fall", "lie", "normal", "sit"]
 PAIRS = [("fall", "sit"), ("fall", "bend"), ("sit", "bend"), ("fall", "normal")]
 VIEWS = ["front", "oblique", "overhead"]
@@ -197,14 +196,14 @@ def metrics(z, seg):
 
 
 def paired_bootstrap(events, seg):
-    # Conditional on the fitted folds. Resample the same groups for C and D.
+    # Conditional on the fitted folds. Compare the last two variants on identical groups.
     rng = np.random.default_rng(42)
     out = []
     for view in VIEWS:
         g = seg[seg["view"] == view].group.unique()
         ids = rng.integers(0, len(g), size=(4000, len(g)))
         pred = []
-        for name in "CD":
+        for name in ("regional_flow", "rotation_invariant"):
             e = events[(events.model == name) & (events["view"] == view)]
             mapping = seg.drop_duplicates("video").set_index("video").group
             t = (

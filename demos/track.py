@@ -7,10 +7,10 @@ cv2.setNumThreads(1)
 meta={r['clip']:r for r in csv.DictReader(open(P/'data/inputs/videos.csv'))}
 scores={k:{} for k in ('le-C1','le-H38','le-C63')}
 for r in csv.DictReader(open(P/'runs/study/scores.csv')):
- if r['model']=='D' and r['video'] in scores:scores[r['video']][int(r['frame'])]=r
+ if r['model']=='rotation_invariant' and r['video'] in scores:scores[r['video']][int(r['frame'])]=r
 import gzip
 d={ (r['video'],int(r['frame'])):r for r in csv.DictReader(gzip.open(P/'data/inputs/windows.csv.gz','rt')) if r['video'] in scores}
-cols=json.load(open(P/'runs/study/D/meta.json'))['features']
+cols=json.load(open(P/'runs/study/rotation_invariant/meta.json'))['features']
 for k,s in scores.items():
  video=Path('data/videos')/(k+'.avi')
  assert hashlib.file_digest(video.open('rb'),'sha256').hexdigest()==meta[k]['sha256']

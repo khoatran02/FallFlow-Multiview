@@ -3,13 +3,14 @@ from PIL import Image,ImageDraw,ImageFont
 from functools import lru_cache
 from pathlib import Path
 P=Path('.')
+from fallflow.box_features import MODELS
 from fallflow.learning import Alarm
 cv2.setNumThreads(1)
 G='#72f1c4';W='#eff5fb';BL='#0a1520';CARD='#142535';GRAY='#acc0cf';OR='#ff967c';Y='#ffcf76'
 COLS=['#ffc95e','#56e8ff','#dcabff','#fafafa']
 NAME={'fall':'Ngã','sit':'Ngồi','normal':'Bình thường','bend':'Cúi người','lie':'Nằm'}
 PLAN=[('le-C1',.8,'Ngã','Coffee room 01'),('le-H38',2.5,'Ngồi xuống','Home 02'),('le-C63',18.4,'Cúi người','Coffee room 02')]
-MD=['Hình học','Thêm flow toàn thân','Thêm flow theo vùng','Thêm đặc trưng bất biến khi xoay']
+MD=[key.replace('_',' ').capitalize() for key in MODELS]
 @lru_cache(None)
 def font(size,style):
  paths=[
@@ -43,7 +44,7 @@ def fixed(j):
   y=223+n*141
   d.rounded_rectangle((1024,y,1568,y+130),14,fill=CARD)
   d.rounded_rectangle((1043,y+15,1074,y+46),7,fill='#294356')
-  label(d,1059,y+31,'ABCD'[n],21,W,2,'mm')
+  label(d,1059,y+31,str(n+1),21,W,2,'mm')
   label(d,1087,y+31,name,20,GRAY,1)
   label(d,1545,y+72,'',17,W)
   d.rounded_rectangle((1045,y+101,1546,y+110),4,fill='#335063')
@@ -92,7 +93,7 @@ events=read('runs/study/events.csv')
 def data(k):
  rows=[r for r in scores if r['video']==k]
  out={}
- for c in 'ABCD':
+ for c in MODELS:
   sub=sorted([r for r in rows if r['model']==c],key=lambda r:int(r['frame']))
   alarm=Alarm(.5);alarms=[]
   for r in sub:
@@ -150,7 +151,7 @@ if __name__=='__main__':
   for j in range(3):
    for n,f in gen(j,True):f.resize((960,540)).save(f'runs/sample{j}-{n}.jpg',quality=93)
  else:
-  p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-s','1600x900','-pix_fmt','rgb24','-r','25','-i','-','-an','-c:v','libx264','-threads','3','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','title=FallFlow | Le2i CCTV RGB | A B C D','-metadata','comment=Le2i, Charfi et al. (2013). Labels adapted from OmniFall, Schneider et al., CC BY-NC 4.0. Research demo, half speed.','runs/FallFlow-CCTV-Le2i-RGB.mp4'],stdin=subprocess.PIPE)
+  p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-s','1600x900','-pix_fmt','rgb24','-r','25','-i','-','-an','-c:v','libx264','-threads','3','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','title=FallFlow | Le2i CCTV RGB | Four feature sets','-metadata','comment=Le2i, Charfi et al. (2013). Labels adapted from OmniFall, Schneider et al., CC BY-NC 4.0. Research demo, half speed.','runs/FallFlow-CCTV-Le2i-RGB.mp4'],stdin=subprocess.PIPE)
   try:
    for j in range(3):
     for n,f in gen(j):p.stdin.write(f.tobytes())

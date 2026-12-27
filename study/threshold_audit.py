@@ -1,4 +1,4 @@
-"""Exploratory nested threshold selection for B. Run from the project root."""
+"""Exploratory nested threshold selection for global_flow. Run from the project root."""
 
 import json
 from pathlib import Path
@@ -37,7 +37,7 @@ def select_threshold(train, truth, cols):
 
 def main():
     windows, segments = load()
-    cols = json.loads(Path("models/B/meta.json").read_text())["features"]
+    cols = json.loads(Path("models/global_flow/meta.json").read_text())["features"]
     events = []
     for fold in sorted(segments.fold.unique()):
         train, test = windows[windows.fold != fold], windows[windows.fold == fold]

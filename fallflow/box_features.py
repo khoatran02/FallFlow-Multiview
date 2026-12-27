@@ -30,11 +30,11 @@ GROUPS = {
     "region": REGIONAL,
     "excluded": QUALITY,
 }
-SETS = {
+MODELS = {
     "geometry": ["geometry"],
-    "flow": ["geometry", "flow"],
-    "regional": ["geometry", "flow", "region"],
-    "orientation": ["geometry", "flow", "region", "invariant"],
+    "global_flow": ["geometry", "flow"],
+    "regional_flow": ["geometry", "flow", "region"],
+    "rotation_invariant": ["geometry", "flow", "region", "invariant"],
 }
 
 

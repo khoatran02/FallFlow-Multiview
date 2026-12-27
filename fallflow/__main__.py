@@ -191,7 +191,7 @@ def main():
     tr.add_argument("--out", type=Path, default=Path("runs/model"))
     p = commands.add_parser("infer", help="Video file, webcam index or RTSP URL")
     p.add_argument("source")
-    p.add_argument("--model", type=Path, default=Path("models/D"))
+    p.add_argument("--model", type=Path, default=Path("models/rotation_invariant"))
     p.add_argument("--out", type=Path, default=Path("runs/inference"))
     p.add_argument("--threshold", type=float)
     p.add_argument("--show", action="store_true")

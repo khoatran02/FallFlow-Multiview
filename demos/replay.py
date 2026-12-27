@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
+from fallflow.box_features import MODELS
 from fallflow.pipeline import frames
 
 BG = (32, 23, 15)
@@ -66,21 +67,21 @@ def render(clip, offset, duration, caption):
         )
         if not people:
             text(card, (327, 458), "NO TRACK", MUTED)
-        for j, m in enumerate("ABCD"):
+        for j, m in enumerate(MODELS):
             k = 504 + 45 * j
             ss = s[(s.model == m) & (s.frame <= i)]
             score = None if not len(ss) or t - ss.time.iloc[-1] > 0.16 else ss.score.iloc[-1]
-            text(card, (0, k), m, INK, 0.57, 2)
-            cv2.rectangle(card, (36, k - 12), (286, k - 3), (70, 53, 42), -1)
+            text(card, (0, k), m.replace("_", " ").capitalize(), INK, 0.43, 1)
+            cv2.rectangle(card, (140, k - 12), (286, k - 3), (70, 53, 42), -1)
             if score is not None:
                 cv2.rectangle(
                     card,
-                    (36, k - 12),
-                    (36 + int(250 * score), k - 3),
+                    (140, k - 12),
+                    (140 + int(146 * score), k - 3),
                     CORAL if score >= 0.5 else TEAL,
                     -1,
                 )
-            cv2.line(card, (161, k - 17), (161, k + 2), INK, 1)
+            cv2.line(card, (213, k - 17), (213, k + 2), INK, 1)
             text(card, (300, k), "--" if score is None else f"{score:.2f}", INK, 0.52)
             hit = e[(e.model == m) & (e.at_s <= t + 1e-6)]
             if len(hit):
@@ -170,7 +171,7 @@ if __name__ == "__main__":
             text(
                 img,
                 (36, 825),
-                "A   Geometry               B   + Global flow               C   + Regional flow               D   + Rotation-invariant features",
+                "Each model adds features to the one above it. The vertical marker shows the 0.50 alarm threshold.",
                 INK,
                 0.64,
                 1,

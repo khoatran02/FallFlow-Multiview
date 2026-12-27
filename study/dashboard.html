@@ -13,7 +13,7 @@
 <section><h2 id="title"></h2><div id="detail"></div><p id="caution" class="note"></p><p class="muted">Độ trễ trung vị chỉ tính trên TP. F1 khi dịch mốc bắt đầu nhãn sớm hoặc muộn 200 ms cho biết mức nhạy với sai số thời gian. Macro F1 tính theo cửa sổ và các lớp có nhãn ở góc đang xét.</p></section>
 <section><div class="tag">03　/　TREESHAP · HUẤN LUYỆN KẾT HỢP</div><h2>Đặc trưng nào ảnh hưởng đến quyết định?</h2>
 <label>Mô hình <select id="model"></select></label><label>Giải thích <select id="pair"><option value="fall">Điểm lớp ngã</option><option value="fall-sit">Ngã và ngồi</option><option value="fall-bend">Ngã và cúi</option><option value="sit-bend">Ngồi và cúi</option><option value="fall-normal">Ngã và sinh hoạt khác</option></select></label>
-<div class="grid"><div><h3>10 đặc trưng nổi bật</h3><div id="rank"></div></div><div><h3>Nhóm bất biến khi xoay trong mặt ảnh</h3><div id="iso"></div><p class="muted">Màu xanh ngọc chỉ nhóm mới của D. Độ lớn SHAP theo logit cho biết mô hình dựa vào tín hiệu nào. Tầm quan trọng cao cũng có thể đi kèm báo nhầm.</p></div></div>
+<div class="grid"><div><h3>10 đặc trưng nổi bật</h3><div id="rank"></div></div><div><h3>Nhóm bất biến khi xoay trong mặt ảnh</h3><div id="iso"></div><p class="muted">Màu xanh ngọc chỉ nhóm mới của Rotation invariant. Độ lớn SHAP theo logit cho biết mô hình dựa vào tín hiệu nào. Tầm quan trọng cao cũng có thể đi kèm báo nhầm.</p></div></div>
 <p class="muted">Với lớp ngã, lấy trung bình |φ| theo video. Với cặp A và B, tính |φ(A) − φ(B)| theo từng video trong lớp rồi cân bằng hai lớp. Di chuột lên từng dòng để xem dấu đóng góp trung bình và tỷ lệ thiếu.</p></section>
 <section><div class="tag">04　/　TỪNG THỜI ĐIỂM · HUẤN LUYỆN KẾT HỢP</div><h2>Điểm ngã và đóng góp cục bộ</h2><label>Video <select id="video"></select></label><div id="events" class="muted"></div><div class="grid"><div><canvas id="chart"></canvas><input type="range" id="seek" min="0" step="1" aria-label="Mẫu theo thời gian"><p id="legend"></p><p id="status"></p></div><div><h3 id="locTitle"></h3><div id="local"></div><p class="muted">Xanh nâng điểm lớp ngã, cam kéo điểm xuống. Chỉ hiện 5 đóng góp lớn nhất theo trị tuyệt đối. Trục thời gian chỉ có mẫu khi còn track, đoạn trống biểu thị thiếu mẫu.</p></div></div></section>
 <footer>Góc camera và bộ dữ liệu thay đổi cùng nhau. Các so sánh chưa tách được tác động riêng của góc nhìn. Mỗi người Le2i và mỗi cặp camera URFD nằm trong một fold. URFD chưa tách theo người. Kết quả dùng cho nghiên cứu.<br><a href="https://fenix.ur.edu.pl/mkepski/ds/uf.html">URFD · Kępski &amp; Kwolek · CC BY-NC-SA 4.0</a>　/　<a href="https://www.kaggle.com/datasets/tuyenldvn/falldataset-imvia">Le2i · Charfi và cộng sự</a>　/　<a href="https://huggingface.co/datasets/simplexsigil2/omnifall">OmniFall · Schneider và cộng sự · CC BY-NC 4.0</a></footer>
@@ -21,17 +21,17 @@
 <script>
 const D=REPORT_DATA;
 const el=id=>document.getElementById(id), val=id=>el(id).value, fill=(id,s)=>el(id).innerHTML=s;
-const models=['A','B','C','D'],names=['A · Geometry','B · + Flow toàn thân','C · + Flow theo vùng','D · + Bất biến khi xoay'],views=['front','oblique','overhead'],labels=['Ngang','Xiên','Trần'],cs=['#4279bf','#963f96','#db731d','#008375'];
+const models=D.models,names=models.map(m=>m.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase())),views=['front','oblique','overhead'],labels=['Ngang','Xiên','Trần'],cs=['#4279bf','#963f96','#db731d','#008375'];
 const fmt=(v,n=3)=>v==null?'—':v.toFixed(n).replace('.',','),table=(h,rows)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
-fill('model',models.map((m,i)=>'<option value="'+m+'">'+names[i]+'</option>').join(''));el('model').value='D';
+fill('model',models.map((m,i)=>'<option value="'+m+'">'+names[i]+'</option>').join(''));el('model').value='rotation_invariant';
 function summary(){
  const data=D[val('protocol')],at=(v,m)=>data.find(r=>r.view===v&&r.model===m),mix=val('protocol')==='metrics';
  fill('summary',table(['Cấu hình','Số cột',...labels],models.map((m,i)=>[names[i],D.metrics.find(r=>r.model===m).features,...views.map(v=>{let x=at(v,m).f1;return x===Math.max(...models.map(k=>at(v,k).f1))?'<strong>'+fmt(x)+'</strong>':fmt(x)})])));
- fill('ci',mix?'Chênh lệch F1 của D so với C, kèm khoảng bootstrap 95% theo nhóm<br>'+views.map((v,i)=>{let a=D.uncertainty.find(x=>x.view===v);return labels[i]+'　<b>'+fmt(at(v,'D').f1-at(v,'C').f1)+'</b> ['+fmt(a.lower)+' đến '+fmt(a.upper)+']'}).join('　·　'):'Huấn luyện riêng trên URFD ngang của ba fold còn lại. Các cặp ngang và trần cùng sự kiện được loại cùng nhau. Phân tích SHAP bên dưới luôn dùng phương án huấn luyện kết hợp.');
+ fill('ci',mix?'Chênh lệch F1 của Rotation invariant so với Regional flow, kèm khoảng bootstrap 95% theo nhóm<br>'+views.map((v,i)=>{let a=D.uncertainty.find(x=>x.view===v);return labels[i]+'　<b>'+fmt(at(v,'rotation_invariant').f1-at(v,'regional_flow').f1)+'</b> ['+fmt(a.lower)+' đến '+fmt(a.upper)+']'}).join('　·　'):'Huấn luyện riêng trên URFD ngang của ba fold còn lại. Các cặp ngang và trần cùng sự kiện được loại cùng nhau. Phân tích SHAP bên dưới luôn dùng phương án huấn luyện kết hợp.');
  const v=val('angle'),rs=models.map(m=>at(v,m)),r=rs[0];
  fill('title',r.clips+' video · '+r.windows+' cửa sổ · '+(r.TP+r.FN)+' lần ngã');
- fill('detail',table(['Model','TP / FP / FN','Precision','Recall','F1','Trễ (s)','Macro F1','−200 ms','+200 ms'],rs.map(x=>[x.model,[x.TP,x.FP,x.FN].join(' / '),...[x.precision,x.recall,x.f1,x.median_s,x.macro,x.f1_early,x.f1_late].map(a=>fmt(a))])));
- fill('caution',({front:'16 clip sinh hoạt độc lập. Trong tập này có cả ngồi, cúi và nằm chủ động.',oblique:'16 clip không ngã. Có 4 đoạn cúi gán thủ công. Le-H18 mất track trong toàn bộ đoạn ngã nên cả bốn cấu hình đều tính một FN. Dãy ghế trong Coffee_room được lọc bằng cùng một vùng cố định.',overhead:'Chỉ có 12 clip chứa ngã. Các mẫu âm là phần trước ngã. Ngồi chủ yếu là tư thế ban đầu, không có nhãn cúi. Mốc nhãn ước lượng từ góc ngang. B, C và D dự đoán ngã ở cả 76/76 cửa sổ mang nhãn normal trước ngã trong 4 clip có track. Không suy ra báo sai mỗi giờ.'})[v]);
+ fill('detail',table(['Model','TP / FP / FN','Precision','Recall','F1','Trễ (s)','Macro F1','−200 ms','+200 ms'],rs.map((x,i)=>[names[i],[x.TP,x.FP,x.FN].join(' / '),...[x.precision,x.recall,x.f1,x.median_s,x.macro,x.f1_early,x.f1_late].map(a=>fmt(a))])));
+ fill('caution',({front:'16 clip sinh hoạt độc lập. Trong tập này có cả ngồi, cúi và nằm chủ động.',oblique:'16 clip không ngã. Có 4 đoạn cúi gán thủ công. Le-H18 mất track trong toàn bộ đoạn ngã nên cả bốn cấu hình đều tính một FN. Dãy ghế trong Coffee_room được lọc bằng cùng một vùng cố định.',overhead:'Chỉ có 12 clip chứa ngã. Các mẫu âm là phần trước ngã. Ngồi chủ yếu là tư thế ban đầu, không có nhãn cúi. Mốc nhãn ước lượng từ góc ngang. Cả ba mô hình dùng flow đều dự đoán ngã ở cả 76/76 cửa sổ mang nhãn normal trước ngã trong 4 clip có track. Không suy ra báo sai mỗi giờ.'})[v]);
 }
 function bars(id,items,signed=false){
  let max=Math.max(...items.map(x=>Math.abs(x[1])),1e-9);
@@ -40,7 +40,7 @@ function bars(id,items,signed=false){
 function rank(){
  let sel=r=>r.view===val('angle')&&r.model===val('model')&&r.pair===val('pair'),row=r=>[r.feature,r.mean_abs,'Lớp trái '+fmt(r.mean_left)+' · lớp còn lại '+fmt(r.mean_right)+' · thiếu '+fmt(100*r.missing,1)+'%',r.family==='invariant'];
  bars('rank',D.rank.filter(sel).map(row));bars('iso',D.iso.filter(sel).map(row));
- if(val('model')!=='D')fill('iso','Chọn D để xem nhóm này.');local();
+ if(val('model')!=='rotation_invariant')fill('iso','Chọn Rotation invariant để xem nhóm này.');local();
 }
 function videos(){
  let keys=Object.keys(D.clips).filter(k=>D.clips[k].view===val('angle')).sort();
@@ -51,8 +51,8 @@ function local(){
  const k=val('video'),m=val('model'),j=models.indexOf(m),p=D.clips[k].points,i=Number(val('seek')),a=p[i],end=Math.max(p.at(-1)[0],1);
  fill('status','Giây <b>'+fmt(a[0],2)+'</b> · Track '+a[2]+' · Nhãn <b>'+a[1]+'</b>');
  fill('events',D.events.filter(x=>x.model===m&&x.video===k).map(r=>r.result+' '+fmt(r.at_s,2)+' s').join('　/　')||'Không có sự kiện hoặc cảnh báo.');
- fill('legend',models.map((x,b)=>'<span style="color:'+cs[b]+'">'+x+' '+fmt(a[3][b],2)+'</span>').join('　'));
- fill('locTitle','SHAP lớp ngã · '+m);bars('local',a[4][j],true);
+ fill('legend',models.map((x,b)=>'<span style="color:'+cs[b]+'">'+names[b]+' '+fmt(a[3][b],2)+'</span>').join('　'));
+ fill('locTitle','SHAP lớp ngã · '+names[j]);bars('local',a[4][j],true);
  let c=el('chart');c.width=1100;c.height=312;let ctx=c.getContext('2d');ctx.lineWidth=2;ctx.strokeStyle='#c3d3d4';ctx.strokeRect(2,4,1096,303);ctx.fillStyle='#61777a';ctx.font='21px system-ui';ctx.fillText('0,5',10,149);ctx.fillRect(0,156,1100,1);
  models.forEach((b,r)=>{ctx.beginPath();ctx.lineWidth=j===r?6:3;ctx.strokeStyle=cs[r];p.forEach((q,l)=>{let x=q[0]/end*1095,y=306-q[3][r]*300;if(!l||q[0]-p[l-1][0]>.21||q[2]!==p[l-1][2])ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()});
  ctx.fillStyle='#102e38';ctx.fillRect(a[0]/end*1095,0,3,310)
