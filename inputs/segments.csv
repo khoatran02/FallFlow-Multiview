@@ -1,0 +1,173 @@
+video,group,view,fold,track,start,end,label,origin
+adl-01,adl-01,front,0,*,0.0,2.766667,normal,URFD manual
+adl-01,adl-01,front,0,*,2.766667,5.0,bend,URFD manual
+adl-02,adl-02,front,1,*,0.0,3.966667,normal,URFD manual
+adl-02,adl-02,front,1,*,3.966667,6.0,bend,URFD manual
+adl-03,adl-03,front,2,*,0.0,2.866667,normal,URFD manual
+adl-03,adl-03,front,2,*,2.866667,5.766667,bend,URFD manual
+adl-03,adl-03,front,2,*,5.766667,6.0,normal,URFD manual
+adl-04,adl-04,front,3,*,0.0,2.333333,normal,URFD manual
+adl-04,adl-04,front,3,*,2.333333,4.466667,bend,URFD manual
+adl-04,adl-04,front,3,*,4.466667,5.0,normal,URFD manual
+adl-05,adl-05,front,0,*,0.0,2.9,normal,URFD manual
+adl-05,adl-05,front,0,*,2.9,5.133333,bend,URFD manual
+adl-05,adl-05,front,0,*,5.133333,6.0,normal,URFD manual
+adl-06,adl-06,front,1,*,0.0,5.2,normal,URFD manual
+adl-06,adl-06,front,1,*,5.2,7.366667,bend,URFD manual
+adl-06,adl-06,front,1,*,7.366667,7.666666666666667,normal,URFD manual
+adl-07,adl-07,front,2,*,0.0,3.2,normal,URFD manual
+adl-07,adl-07,front,2,*,3.2,6.0,sit,URFD manual
+adl-08,adl-08,front,3,*,0.0,3.6,normal,URFD manual
+adl-08,adl-08,front,3,*,3.6,6.0,sit,URFD manual
+adl-09,adl-09,front,0,*,0.0,3.1,normal,URFD manual
+adl-09,adl-09,front,0,*,3.1,5.0,sit,URFD manual
+adl-10,adl-10,front,1,*,0.0,3.9,normal,URFD manual
+adl-10,adl-10,front,1,*,3.9,6.033333,sit,URFD manual
+adl-10,adl-10,front,1,*,6.033333,10.0,lie,URFD manual
+adl-11,adl-11,front,2,*,0.0,3.9,normal,URFD manual
+adl-11,adl-11,front,2,*,3.9,5.966667,sit,URFD manual
+adl-11,adl-11,front,2,*,5.966667,10.0,lie,URFD manual
+adl-12,adl-12,front,3,*,0.0,5.166667,normal,URFD manual
+adl-12,adl-12,front,3,*,5.166667,7.833333,bend,URFD manual
+adl-12,adl-12,front,3,*,7.833333,8.333333333333334,normal,URFD manual
+adl-13,adl-13,front,0,*,0.0,5.433333,normal,URFD manual
+adl-13,adl-13,front,0,*,5.433333,8.366667,bend,URFD manual
+adl-13,adl-13,front,0,*,8.366667,8.833333333333334,normal,URFD manual
+adl-14,adl-14,front,1,*,0.0,4.8,normal,URFD manual
+adl-14,adl-14,front,1,*,4.8,7.233333,bend,URFD manual
+adl-14,adl-14,front,1,*,7.233333,7.833333333333333,normal,URFD manual
+adl-15,adl-15,front,2,*,0.0,5.2,normal,URFD manual
+adl-15,adl-15,front,2,*,5.2,8.3,bend,URFD manual
+adl-15,adl-15,front,2,*,8.3,9.166666666666666,normal,URFD manual
+adl-16,adl-16,front,3,*,0.0,4.8,normal,URFD manual
+adl-16,adl-16,front,3,*,4.8,7.533333,bend,URFD manual
+adl-16,adl-16,front,3,*,7.533333,8.0,normal,URFD manual
+fall-01-cam1,fall-01,overhead,0,*,0.0,2.733333,normal,paired approximate
+fall-01-cam1,fall-01,overhead,0,*,2.733333,5.333333333333333,fall,paired approximate
+fall-01,fall-01,front,0,*,0.0,2.733333,normal,URFD manual
+fall-01,fall-01,front,0,*,2.733333,5.333333333333333,fall,URFD manual
+fall-02-cam1,fall-02,overhead,2,*,0.0,1.3,sit,paired approximate
+fall-02-cam1,fall-02,overhead,2,*,1.3,3.6666666666666665,fall,paired approximate
+fall-02,fall-02,front,2,*,0.0,1.3,sit,URFD manual
+fall-02,fall-02,front,2,*,1.3,3.6666666666666665,fall,URFD manual
+fall-03-cam1,fall-03,overhead,1,*,0.0,4.9,normal,paired approximate
+fall-03-cam1,fall-03,overhead,1,*,4.9,7.2,fall,paired approximate
+fall-03,fall-03,front,1,*,0.0,4.9,normal,URFD manual
+fall-03,fall-03,front,1,*,4.9,7.166666666666667,fall,URFD manual
+fall-04-cam1,fall-04,overhead,3,*,0.0,0.433333,sit,paired approximate
+fall-04-cam1,fall-04,overhead,3,*,0.433333,3.2,fall,paired approximate
+fall-04,fall-04,front,3,*,0.0,0.433333,sit,URFD manual
+fall-04,fall-04,front,3,*,0.433333,3.2,fall,URFD manual
+fall-05-cam1,fall-05,overhead,2,*,0.0,2.6,normal,paired approximate
+fall-05-cam1,fall-05,overhead,2,*,2.6,5.033333333333333,fall,paired approximate
+fall-05,fall-05,front,2,*,0.0,2.6,normal,URFD manual
+fall-05,fall-05,front,2,*,2.6,5.033333333333333,fall,URFD manual
+fall-06-cam1,fall-06,overhead,0,*,0.0,0.333333,sit,paired approximate
+fall-06-cam1,fall-06,overhead,0,*,0.333333,3.3333333333333335,fall,paired approximate
+fall-06,fall-06,front,0,*,0.0,0.333333,sit,URFD manual
+fall-06,fall-06,front,0,*,0.333333,3.3333333333333335,fall,URFD manual
+fall-07-cam1,fall-07,overhead,3,*,0.0,2.8,normal,paired approximate
+fall-07-cam1,fall-07,overhead,3,*,2.8,5.2,fall,paired approximate
+fall-07,fall-07,front,3,*,0.0,2.8,normal,URFD manual
+fall-07,fall-07,front,3,*,2.8,5.2,fall,URFD manual
+fall-08-cam1,fall-08,overhead,1,*,0.0,0.966667,sit,paired approximate
+fall-08-cam1,fall-08,overhead,1,*,0.966667,3.033333333333333,fall,paired approximate
+fall-08,fall-08,front,1,*,0.0,0.966667,sit,URFD manual
+fall-08,fall-08,front,1,*,0.966667,3.033333333333333,fall,URFD manual
+fall-09-cam1,fall-09,overhead,0,*,0.0,4.0,normal,paired approximate
+fall-09-cam1,fall-09,overhead,0,*,4.0,6.166666666666667,fall,paired approximate
+fall-09,fall-09,front,0,*,0.0,4.0,normal,URFD manual
+fall-09,fall-09,front,0,*,4.0,6.166666666666667,fall,URFD manual
+fall-10-cam1,fall-10,overhead,2,*,0.0,1.3,sit,paired approximate
+fall-10-cam1,fall-10,overhead,2,*,1.3,4.333333333333333,fall,paired approximate
+fall-10,fall-10,front,2,*,0.0,1.3,sit,URFD manual
+fall-10,fall-10,front,2,*,1.3,4.333333333333333,fall,URFD manual
+fall-11-cam1,fall-11,overhead,1,*,0.0,1.6,normal,paired approximate
+fall-11-cam1,fall-11,overhead,1,*,1.6,4.333333333333333,fall,paired approximate
+fall-11,fall-11,front,1,*,0.0,1.6,normal,URFD manual
+fall-11,fall-11,front,1,*,1.6,4.333333333333333,fall,URFD manual
+fall-12-cam1,fall-12,overhead,3,*,0.0,0.8,sit,paired approximate
+fall-12-cam1,fall-12,overhead,3,*,0.8,3.6666666666666665,fall,paired approximate
+fall-12,fall-12,front,3,*,0.0,0.8,sit,URFD manual
+fall-12,fall-12,front,3,*,0.8,3.6666666666666665,fall,URFD manual
+le-C1,le-person-1,oblique,1,*,0.0,1.55006,normal,background
+le-C1,le-person-1,oblique,1,*,1.55006,6.28,fall,OmniFall
+le-C10,le-person-0,oblique,0,*,0.0,3.68,normal,OmniFall
+le-C10,le-person-0,oblique,0,*,3.68,5.52,bend,manual review
+le-C10,le-person-0,oblique,0,*,5.52,7.821,normal,background
+le-C10,le-person-0,oblique,0,*,7.821,14.48,fall,OmniFall
+le-C14,le-person-0,oblique,0,*,0.0,1.779,normal,OmniFall
+le-C14,le-person-0,oblique,0,*,1.779,7.04,fall,OmniFall
+le-C30,le-person-3,oblique,2,*,0.0,2.717,normal,OmniFall
+le-C30,le-person-3,oblique,2,*,2.717,5.8,fall,OmniFall
+le-C41,le-person-4,oblique,1,*,0.0,1.24,normal,background
+le-C41,le-person-4,oblique,1,*,1.24,2.44,bend,manual review
+le-C41,le-person-4,oblique,1,*,2.44,10.279,normal,background
+le-C41,le-person-4,oblique,1,*,10.279,15.28,fall,OmniFall
+le-C44,le-person-5,oblique,2,*,0.0,1.42506,normal,OmniFall
+le-C44,le-person-5,oblique,2,*,1.42506,5.32,fall,OmniFall
+le-C62,le-person-0,oblique,0,*,0.0,3.112,normal,OmniFall
+le-C62,le-person-0,oblique,0,*,3.112,5.466,sit,OmniFall
+le-C62,le-person-0,oblique,0,*,5.466,6.758,normal,OmniFall
+le-C62,le-person-0,oblique,0,*,6.758,11.28,fall,OmniFall
+le-C63,le-person-0,oblique,0,*,0.0,19.44,normal,OmniFall
+le-C63,le-person-0,oblique,0,*,19.44,21.92,bend,manual review
+le-C63,le-person-0,oblique,0,*,21.92,23.84,normal,background
+le-C65,le-person-6,oblique,3,*,0.0,28.44,normal,OmniFall
+le-C66,le-person-8,oblique,2,*,0.0,11.92,normal,OmniFall
+le-C67,le-person-1,oblique,1,*,0.0,13.88,normal,background
+le-C69,le-person-4,oblique,1,*,0.0,51.32,normal,OmniFall
+le-C70,le-person-6,oblique,3,*,0.0,30.841,normal,OmniFall
+le-C70,le-person-6,oblique,3,*,30.841,33.56,sit,OmniFall
+le-C8,le-person-7,oblique,3,*,0.0,6.07,normal,OmniFall
+le-C8,le-person-7,oblique,3,*,6.07,10.32,fall,OmniFall
+le-H12,le-person-1,oblique,1,*,0.0,6.362,normal,background
+le-H12,le-person-1,oblique,1,*,6.362,8.999856,fall,OmniFall
+le-H13,le-person-5,oblique,2,*,0.0,6.195,normal,OmniFall
+le-H13,le-person-5,oblique,2,*,6.195,9.999839999999999,fall,OmniFall
+le-H18,le-person-7,oblique,3,*,0.0,2.508,sit,OmniFall
+le-H18,le-person-7,oblique,3,*,2.508,4.799,normal,OmniFall
+le-H18,le-person-7,oblique,3,*,4.799,8.999856,fall,OmniFall
+le-H20,le-person-0,oblique,0,*,0.0,2.82,sit,OmniFall
+le-H20,le-person-0,oblique,0,*,2.82,3.9582699999999997,normal,OmniFall
+le-H20,le-person-0,oblique,0,*,3.9582699999999997,5.458246,bend,manual review
+le-H20,le-person-0,oblique,0,*,5.458246,5.487,normal,background
+le-H20,le-person-0,oblique,0,*,5.487,8.999856,fall,OmniFall
+le-H25,le-person-5,oblique,2,*,0.0,2.82,sit,OmniFall
+le-H25,le-person-5,oblique,2,*,2.82,6.528,normal,OmniFall
+le-H25,le-person-5,oblique,2,*,6.528,8.874858,fall,OmniFall
+le-H32,le-person-0,oblique,0,*,0.0,1.445,sit,OmniFall
+le-H32,le-person-0,oblique,0,*,1.445,2.883,normal,OmniFall
+le-H32,le-person-0,oblique,0,*,2.883,7.999872,fall,OmniFall
+le-H33,le-person-3,oblique,2,*,0.0,4.528,normal,OmniFall
+le-H33,le-person-3,oblique,2,*,4.528,7.999872,fall,OmniFall
+le-H35,le-person-1,oblique,1,*,0.0,1.195,sit,OmniFall
+le-H35,le-person-1,oblique,1,*,1.195,4.716,normal,OmniFall
+le-H35,le-person-1,oblique,1,*,4.716,8.999856,fall,OmniFall
+le-H38,le-person-0,oblique,0,*,0.0,3.883,normal,OmniFall
+le-H38,le-person-0,oblique,0,*,3.883,7.999872,sit,OmniFall
+le-H39,le-person-1,oblique,1,*,0.0,5.008,normal,OmniFall
+le-H39,le-person-1,oblique,1,*,5.008,7.999872,sit,OmniFall
+le-H40,le-person-7,oblique,3,*,0.0,2.778,sit,OmniFall
+le-H40,le-person-7,oblique,3,*,2.778,7.528,normal,OmniFall
+le-H40,le-person-7,oblique,3,*,7.528,9.999839999999999,sit,OmniFall
+le-H42,le-person-0,oblique,0,*,0.0,3.091,normal,OmniFall
+le-H42,le-person-0,oblique,0,*,3.091,6.999887999999999,sit,OmniFall
+le-H45,le-person-1,oblique,1,*,0.0,0.445,sit,OmniFall
+le-H45,le-person-1,oblique,1,*,0.445,5.278,normal,OmniFall
+le-H45,le-person-1,oblique,1,*,5.278,8.999856,sit,OmniFall
+le-H46,le-person-5,oblique,2,*,0.0,0.778,sit,OmniFall
+le-H46,le-person-5,oblique,2,*,0.778,7.07,normal,OmniFall
+le-H46,le-person-5,oblique,2,*,7.07,10.999824,sit,OmniFall
+le-H48,le-person-5,oblique,2,*,0.0,1.258,sit,OmniFall
+le-H48,le-person-5,oblique,2,*,1.258,7.216,normal,OmniFall
+le-H48,le-person-5,oblique,2,*,7.216,9.999839999999999,sit,OmniFall
+le-H57,le-person-7,oblique,3,*,0.0,1.403,sit,OmniFall
+le-H57,le-person-7,oblique,3,*,1.403,6.633,normal,OmniFall
+le-H57,le-person-7,oblique,3,*,6.633,9.999839999999999,sit,OmniFall
+le-H59,le-person-7,oblique,3,*,0.0,0.924,sit,OmniFall
+le-H59,le-person-7,oblique,3,*,0.924,5.57,normal,OmniFall
+le-H59,le-person-7,oblique,3,*,5.57,8.999856,sit,OmniFall
+le-H60,le-person-7,oblique,3,*,0.0,1.549,sit,OmniFall
+le-H60,le-person-7,oblique,3,*,1.549,8.424,normal,OmniFall
+le-H60,le-person-7,oblique,3,*,8.424,12.999792,sit,OmniFall

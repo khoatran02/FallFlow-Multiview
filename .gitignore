@@ -1,0 +1,20 @@
+# Local Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Local weights, restored recordings and derived files
+*.pt
+*.pk
+/data/*.avi
+!/data/fall-11.avi
+!/data/fall-11-cam1.avi
+/le2i_lossless/
+/raw/
+/runs/
+/rerun/
+/FallFlow-CCTV-Le2i-RGB.mp4
