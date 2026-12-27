@@ -72,6 +72,16 @@ python -m demos.track
 python -m demos.movie
 ```
 
+## Video minh họa bằng tiếng Anh
+
+Sau khi chạy `python -m study.train --transfer`, dùng FFmpeg và phông chữ Lato, DejaVu Sans Mono để dựng lại bốn video 30 giây cùng bản tổng hợp 12 chương. Các video phát chậm 0,5×, không có âm thanh. Mỗi cảnh hiển thị nhãn, dự đoán ngoài mẫu và cảnh báo của cả bốn mô hình.
+
+```bash
+python -m demos.english --videos data/videos --out runs/english
+```
+
+Tham số `--videos` trỏ đến thư mục AVI đã khôi phục. Cần 12 clip Le2i có tiền tố `le-` gồm C1, H38, C63, C10, H13, C14, H40, C41, H42, C69, H20 và H18. Để dựng riêng một video, thêm `--film` với giá trị `Overview`, `Falls`, `Daily-Activities` hoặc `Difficult-Cases`. Các lời bình dựa trên kết quả tham chiếu của thí nghiệm này.
+
 ## Phạm vi đánh giá
 
 Đây là PoC nghiên cứu, chưa thích hợp làm hệ thống báo động độc lập. Phát hiện hành động ngã và giai đoạn ngay sau ngã. Chưa đánh giá dự báo trước va chạm. Mô hình `rotation_invariant` bổ sung đặc trưng bất biến khi xoay các điểm trên ảnh. Toàn bộ hệ thống vẫn phụ thuộc góc đặt camera.
