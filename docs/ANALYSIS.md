@@ -11,6 +11,41 @@ Each stream runs independently. Multiview training pools examples from several c
 3. [The study](../study/train.py) fits weighted five-class XGBoost models for bending, falling, lying, normal activity and sitting. It uses 100 boosting rounds and grouped four-fold evaluation. The packaged classifiers were then refit on all data. Replaying a study clip with those classifiers measures in-sample behavior.
 4. [The alarm](../fallflow/learning.py#L89) requires the current fall score to reach 0.50 and two hits among the last three samples for that ID. A gap over 450 ms resets the alarm. Sustained low scores for more than 800 ms allow another alert. Scoring matches one alarm onset per labeled fall. Delay is measured from annotated onset to matched alert and excludes misses and compute latency.
 
+### Alarm Confirmation State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> MONITOR
+    MONITOR --> WATCH : score >= 0.50 (1 hit in last 3)
+    MONITOR --> ALERT : score >= 0.50 and >= 2 hits in last 3 (emit onset)
+    WATCH --> ALERT : score >= 0.50 and >= 2 hits in last 3 (emit onset)
+    WATCH --> MONITOR : score < 0.50 or gap > 0.45 s
+    ALERT --> ALERT : score >= 0.50 (hold active)
+    ALERT --> MONITOR : score < 0.50 for > 0.80 s or gap > 0.45 s
+```
+
+### Study Assembly vs. Live CLI Inference
+
+```mermaid
+flowchart LR
+    subgraph Shared["Shared Frame & Feature Path (fallflow/pipeline.py)"]
+        RGB["RGB Frames"] --> DET["YOLO11n (stride 3) + ByteTrack"]
+        DET --> FEAT["BoxHistory + Fwd/Bwd LK Flow + Invariant (~10 Hz)"]
+    end
+
+    subgraph Study["Offline Study (study/)"]
+        FEAT --> ONE["Select 1 Primary Track/Frame (max conf - 0.5*age)"]
+        ONE --> CV["4-Fold Grouped XGBoost (OOF Scores & TreeSHAP)"]
+        CV --> MATCH["1:1 Fall Onset Matching & Threshold Audit"]
+    end
+
+    subgraph Live["CLI Inference (fallflow/__main__.py)"]
+        FEAT --> ALL["Evaluate Every Active Track ID"]
+        ALL --> FULL["Full-Data Model Bundle (models/*)"]
+        FULL --> ALRT["Per-ID Alarm State Machine -> Overlay & JSONL"]
+    end
+```
+
 ## Reproduced event F1
 
 | Model and cumulative inputs | Columns | URFD front | Le2i oblique | URFD overhead |
